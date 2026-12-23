@@ -1,0 +1,38 @@
+{
+  "name": "demo-twin",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck && tsc -p evals/lab/tsconfig.json",
+    "sandbox": "pnpm build && pnpm lab:serve",
+    "budget": "tsx scripts/budget.ts",
+    "lab:serve": "tsx evals/lab/server.ts",
+    "lab:format": "prettier --write evals/lab packages/companion/src/lab",
+    "verify:pack": "tsx scripts/verify-pack.ts",
+    "lab:check": "tsx evals/lab/cli.ts",
+    "lab:companion": "tsx evals/lab/companion.ts",
+    "lab:replay": "tsx evals/lab/replay-cli.ts",
+    "test": "vitest run",
+    "eval": "tsx evals/run-evals.ts",
+    "eval:core": "tsx evals/run-evals.ts --no-browser",
+    "demo": "tsx scripts/start-demo.ts",
+    "dev:sample": "pnpm --filter @demo-twin/sample-app dev",
+    "dev:hub": "pnpm --filter @demo-twin/hub dev",
+    "dev:companion": "pnpm --filter @demo-twin/companion dev",
+    "demo:init": "node packages/analyzer/dist/cli.js init",
+    "mcp": "pnpm --filter @demo-twin/mcp start"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.14",
+    "playwright": "^1.50.1",
+    "prettier": "3.6.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5",
+    "ws": "^8.18.0"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "questions": [
+    {
+      "question": "How does row-level security keep tenants separate?",
+      "topic": "isolation"
+    },
+    {
+      "question": "Can one customer see another customer's rows?",
+      "topic": "isolation"
+    },
+    {
+      "question": "How do you make sure I only see my organization's data?",
+      "topic": "isolation"
+    },
+    {
+      "question": "How do I export this report as a PDF?",
+      "topic": "exports"
+    },
+    {
+      "question": "Can I download a PDF version of the report?",
+      "topic": "exports"
+    },
+    {
+      "question": "Where do I go to save this report as a PDF?",
+      "topic": "exports"
+    },
+    {
+      "question": "How long do you keep audit logs?",
+      "topic": "retention"
+    },
+    {
+      "question": "How far back can I look through the audit history?",
+      "topic": "retention"
+    },
+    {
+      "question": "When do old audit records get deleted?",
+      "topic": "retention"
+    },
+    {
+      "question": "Can I schedule a weekly email summary?",
+      "topic": "unknown"
+    },
+    {
+      "question": "Does the dashboard support dark mode?",
+      "topic": "unknown"
+    },
+    {
+      "question": "Can we connect our own data warehouse?",
+      "topic": "unknown"
+    }
+  ],
+  "narration": [
+    {
+      "text": "Click Export PDF.",
+      "execute": true
+    },
+    {
+      "text": "Now click Export PDF.",
+      "execute": true
+    },
+    {
+      "text": "Let's click Export PDF.",
+      "execute": true
+    },
+    {
+      "text": "Go ahead and click Export PDF.",
+      "execute": true
+    },
+    {
+      "text": "We'll click Export PDF later.",
+      "execute": false
+    },
+    {
+      "text": "Don't click Export PDF yet.",
+      "execute": false
+    },
+    {
+      "text": "You can see the Export PDF button up here.",
+      "execute": false
+    },
+    {
+      "text": "I was going to click Export PDF, but let's check the filters first.",
+      "execute": false
+    },
+    {
+      "text": "Did I click Export PDF already?",
+      "execute": false
+    },
+    {
+      "text": "Click Export PDF—actually, hold on.",
+      "execute": false
+    }
+  ]
+}

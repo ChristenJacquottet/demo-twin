@@ -1,0 +1,23 @@
+{
+  "name": "@demo-twin/mcp",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "demo-twin-mcp": "./dist/server.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node ./dist/server.js"
+  },
+  "dependencies": {
+    "@demo-twin/core": "workspace:*",
+    "@demo-twin/analyzer": "workspace:*",
+    "@demo-twin/runner": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.11.0",
+    "zod": "^3.24.1"
+  }
+}

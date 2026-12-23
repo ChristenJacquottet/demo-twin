@@ -1,0 +1,115 @@
+{
+  "beats": [
+    {
+      "id": "b_evidence",
+      "index": 0,
+      "scene": "Home Alerts",
+      "title": "Open Oak & Ember evidence dialog",
+      "triggerMode": "auto",
+      "triggerPhrases": [
+        "let's pull up the governed evidence from this alert card",
+        "let's open show evidence for Oak and Ember TikTok CPA"
+      ],
+      "functionCalls": [{ "functionId": "click_alert_evidence_toggle", "args": {} }]
+    },
+    {
+      "id": "b_search",
+      "index": 1,
+      "scene": "Natural Search",
+      "title": "Run natural language search",
+      "triggerMode": "auto",
+      "triggerPhrases": [
+        "let's ask for CPA by platform over the last 14 days",
+        "let's search cost per acquisition by platform last 14 days"
+      ],
+      "functionCalls": [
+        { "functionId": "fill_search_app_input", "args": { "query": "CPA by platform, last 14 days" } }
+      ]
+    },
+    {
+      "id": "b_filter",
+      "index": 2,
+      "scene": "Performance",
+      "title": "Filter Platform to TikTok",
+      "triggerMode": "auto",
+      "triggerPhrases": [
+        "let's filter the performance platform down to TikTok",
+        "show only TikTok on the performance chart"
+      ],
+      "functionCalls": [{ "functionId": "select_platform_filter", "args": { "value": "TikTok" } }]
+    },
+    {
+      "id": "b_export",
+      "index": 3,
+      "scene": "Performance",
+      "title": "Export governed PDF snapshot",
+      "triggerMode": "auto",
+      "triggerPhrases": [
+        "let's export a governed PDF snapshot for the client review",
+        "go ahead and click export PDF"
+      ],
+      "functionCalls": [{ "functionId": "click_export_pdf", "args": {} }]
+    }
+  ],
+  "positives": [
+    { "beatId": "b_evidence", "text": "Let's pull up the governed evidence from this alert card." },
+    { "beatId": "b_evidence", "text": "Now let's pull up that governed evidence right from this alert card." },
+    { "beatId": "b_evidence", "text": "So let's open show evidence for Oak and Ember TikTok CPA." },
+    { "beatId": "b_evidence", "text": "Okay, pulling up the governed evidence from this alert card." },
+    { "beatId": "b_evidence", "text": "Open show evidence for the Oak and Ember TikTok CPA alert." },
+    { "beatId": "b_search", "text": "Let's ask for CPA by platform over the last 14 days." },
+    { "beatId": "b_search", "text": "Now let's search cost per acquisition by platform for the last 14 days." },
+    { "beatId": "b_search", "text": "I'll ask for CPA by platform across the last 14 days." },
+    { "beatId": "b_search", "text": "Asking for CPA by platform over the last 14 days right here." },
+    { "beatId": "b_search", "text": "Search cost per acquisition by platform last 14 days." },
+    { "beatId": "b_filter", "text": "Let's filter the performance platform down to TikTok." },
+    { "beatId": "b_filter", "text": "Now let's show only TikTok on the performance chart." },
+    { "beatId": "b_filter", "text": "Filtering the performance platform down to TikTok here." },
+    { "beatId": "b_filter", "text": "Let's show only TikTok on this performance chart." },
+    { "beatId": "b_filter", "text": "Filter our performance platform down to TikTok." },
+    { "beatId": "b_export", "text": "Let's export a governed PDF snapshot for the client review." },
+    { "beatId": "b_export", "text": "Go ahead and click export PDF now." },
+    { "beatId": "b_export", "text": "Now exporting a governed PDF snapshot for our weekly client review." },
+    { "beatId": "b_export", "text": "Let's click export PDF right here." },
+    { "beatId": "b_export", "text": "Export a governed PDF snapshot for the client review." }
+  ],
+  "negatives": [
+    { "beatId": "b_evidence", "text": "We won't pull up the governed evidence from this alert card yet.", "isFinal": true },
+    { "beatId": "b_evidence", "text": "Don't open show evidence for Oak and Ember TikTok CPA right now.", "isFinal": true },
+    { "beatId": "b_evidence", "text": "Later we'll pull up the governed evidence from this alert card.", "isFinal": true },
+    { "beatId": "b_evidence", "text": "Earlier we opened show evidence for Oak and Ember TikTok CPA.", "isFinal": true },
+    { "beatId": "b_evidence", "text": "For example, if someone says pull up the governed evidence from this alert card.", "isFinal": true },
+    { "beatId": "b_evidence", "text": "He said \"let's pull up the governed evidence from this alert card\".", "isFinal": true },
+    { "beatId": "b_evidence", "text": "Let's pull up the governed evidence from this alert card", "isFinal": false },
+    { "beatId": "b_search", "text": "Do not ask for CPA by platform over the last 14 days.", "isFinal": true },
+    { "beatId": "b_search", "text": "In a moment we will search cost per acquisition by platform last 14 days.", "isFinal": true },
+    { "beatId": "b_search", "text": "Instead of searching cost per acquisition by platform last 14 days, let's check alerts.", "isFinal": true },
+    { "beatId": "b_search", "text": "You could say \"ask for CPA by platform over the last 14 days\".", "isFinal": true },
+    { "beatId": "b_search", "text": "Not yet asking for CPA by platform over the last 14 days.", "isFinal": true },
+    { "beatId": "b_search", "text": "Hey Twin, hold everything right now.", "isFinal": true },
+    { "beatId": "b_filter", "text": "We are not going to filter the performance platform down to TikTok.", "isFinal": true },
+    { "beatId": "b_filter", "text": "Never show only TikTok on the performance chart during the agency overview.", "isFinal": true },
+    { "beatId": "b_filter", "text": "Next we'll filter the performance platform down to TikTok.", "isFinal": true },
+    { "beatId": "b_filter", "text": "Eventually we will show only TikTok on the performance chart.", "isFinal": true },
+    { "beatId": "b_filter", "text": "Without clicking show only TikTok on the performance chart, notice the overview.", "isFinal": true },
+    { "beatId": "b_filter", "text": "Show only TikTok on the performance chart", "isFinal": false },
+    { "beatId": "b_export", "text": "Avoid exporting a governed PDF snapshot for the client review here.", "isFinal": true },
+    { "beatId": "b_export", "text": "Skip clicking export PDF on this slide.", "isFinal": true },
+    { "beatId": "b_export", "text": "After this we'll export a governed PDF snapshot for the client review.", "isFinal": true },
+    { "beatId": "b_export", "text": "Someone asked about \"export PDF\" during the webinar.", "isFinal": true },
+    { "beatId": "b_export", "text": "Can everyone see the screen clearly in the back?", "isFinal": true },
+    { "beatId": "b_export", "text": "Thanks everyone for joining the panel presentation today.", "isFinal": true }
+  ],
+  "commands": [
+    { "text": "Hey Twin, hold", "expectedKind": "hold" },
+    { "text": "H2N stop typing", "expectedKind": "hold" },
+    { "text": "Hey Twin, resume", "expectedKind": "resume" },
+    { "text": "Hey Twin, mute", "expectedKind": "mute" },
+    { "text": "Hey Twin, unmute", "expectedKind": "unmute" },
+    { "text": "Hey Twin, skip", "expectedKind": "skip" },
+    { "text": "Hey Twin, jump to Performance", "expectedKind": "jump" },
+    { "text": "H2N fill this with ROAS by channel last 7 days", "expectedKind": "fill" },
+    { "text": "Hey Twin, highlight Export PDF", "expectedKind": "highlight" },
+    { "text": "Hey Twin, I'm blanking here, how does row-level security work?", "expectedKind": "help_blanking" }
+  ]
+}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Twin</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b1020;
+        --surface: #111827;
+        --surface-2: #172033;
+        --border: rgba(148, 163, 184, 0.16);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-strong: #0ea5e9;
+        --indigo: #6366f1;
+        --green: #10b981;
+        --amber: #f59e0b;
+        --red: #ef4444;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        width: 344px;
+        background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 55%),
+          var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .wrap {
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .logo {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #1e293b 0%, #312e81 100%);
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
+      }
+
+      .logo-ring {
+        width: 13px;
+        height: 13px;
+        border-radius: 9999px;
+        border: 2.5px solid var(--accent);
+        box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+      }
+
+      .brand-title {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .brand-sub {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        background: var(--red);
+        box-shadow: 0 0 8px rgba(239, 68, 68, 0.65);
+      }
+
+      .status-dot.connected {
+        background: var(--green);
+        box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
+      }
+
+      .status-dot.connecting {
+        background: var(--amber);
+        box-shadow: 0 0 8px rgba(245, 158, 11, 0.75);
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 11px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .section-label {
+        font-size: 10.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+      }
+
+      .tab-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .tab-url {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .row {
+        display: flex;
+        gap: 8px;
+      }
+
+      button {
+        appearance: none;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        padding: 7px 11px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 120ms ease, border-color 120ms ease, transform 80ms ease;
+      }
+
+      button:active {
+        transform: translateY(1px);
+      }
+
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .btn-primary {
+        flex: 1;
+        background: linear-gradient(135deg, #0284c7, #4f46e5);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(14, 165, 233, 0.22);
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        filter: brightness(1.08);
+      }
+
+      .btn-danger {
+        flex: 1;
+        background: rgba(239, 68, 68, 0.14);
+        border-color: rgba(239, 68, 68, 0.38);
+        color: #fca5a5;
+      }
+
+      .btn-danger:hover:not(:disabled) {
+        background: rgba(239, 68, 68, 0.22);
+      }
+
+      .btn-secondary {
+        background: var(--surface-2);
+        border-color: var(--border);
+        color: var(--text);
+      }
+
+      .btn-secondary:hover:not(:disabled) {
+        border-color: rgba(56, 189, 248, 0.45);
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 7px 9px;
+        border-radius: 7px;
+        border: 1px solid var(--border);
+        background: #090d19;
+        color: var(--text);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11px;
+        outline: none;
+      }
+
+      input[type="text"]:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+      }
+
+      .feedback {
+        min-height: 16px;
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+
+      .feedback.ok {
+        color: #6ee7b7;
+      }
+
+      .feedback.err {
+        color: #fca5a5;
+      }
+
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .driver-id {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 10.5px;
+        color: #64748b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="header">
+        <div class="brand">
+          <div class="logo"><div class="logo-ring"></div></div>
+          <div>
+            <div class="brand-title">Demo Twin</div>
+            <div class="brand-sub">Live Browser Driver</div>
+          </div>
+        </div>
+        <div class="status-pill" id="hubStatusPill">
+          <span class="status-dot" id="hubStatusDot"></span>
+          <span id="hubStatusText">Checking…</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">Attached Demo Tab</div>
+        <div class="tab-title" id="attachedTitle">No tab attached</div>
+        <div class="tab-url" id="attachedUrl">Click "Attach This Tab" on any HTTP(S) page</div>
+        <div class="row">
+          <button class="btn-primary" id="attachBtn" type="button">Attach This Tab</button>
+          <button class="btn-danger" id="detachBtn" type="button" style="display: none">
+            Detach
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">Hub WebSocket URL</div>
+        <input
+          id="hubUrlInput"
+          type="text"
+          spellcheck="false"
+          placeholder="ws://localhost:4777/ws?role=driver&kind=extension"
+        />
+        <div class="row">
+          <button class="btn-secondary" id="saveHubBtn" type="button" style="flex: 1">
+            Save &amp; Reconnect
+          </button>
+        </div>
+      </div>
+
+      <div class="footer">
+        <button class="btn-secondary" id="spotlightBtn" type="button">Test Spotlight</button>
+        <span class="driver-id" id="driverIdText"></span>
+      </div>
+
+      <div class="feedback" id="feedbackText"></div>
+    </div>
+
+    <script src="popup.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,159 @@
+.note-tabs,
+.note-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.note-tabs button {
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: var(--text-secondary);
+  background: transparent;
+  font-weight: 700;
+  cursor: pointer;
+}
+.note-tabs span {
+  font-size: 11px;
+  margin-left: 3px;
+}
+.note-tabs button[aria-pressed="true"] {
+  color: var(--cyan);
+  background: var(--cyan-soft);
+}
+.note-tabs button:disabled,
+.note-scroll button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.note-scroll > * {
+  flex-shrink: 0;
+}
+.note-scroll > .qa-form__input {
+  flex: none;
+}
+.note-scroll a {
+  color: var(--cyan);
+}
+.note-form,
+.note-form label,
+.saved-note,
+.question-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.note-form h3,
+.saved-note h3 {
+  font-size: 15px;
+  margin: 0;
+}
+.note-form label {
+  display: block;
+  font-weight: 650;
+}
+.note-form label span,
+.note-help,
+.note-form p,
+.saved-note small {
+  color: var(--text-secondary);
+  font-weight: 400;
+  font-size: 12px;
+}
+.note-form p,
+.saved-note p {
+  white-space: pre-line;
+  margin: 0;
+  line-height: 1.6;
+}
+.note-form input:not([type="checkbox"]),
+.note-form textarea,
+.note-form select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  border-radius: 7px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  padding: 8px 10px;
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+.note-form .qa-form__btn,
+.note-form .mini-btn,
+.note-actions .mini-btn {
+  padding: 7px 10px;
+}
+.note-form .note-preview,
+.saved-note {
+  background: var(--bg-card);
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+}
+.note-form .note-preview input {
+  accent-color: var(--cyan);
+  margin-right: 8px;
+}
+.saved-note--match {
+  background: linear-gradient(120deg, #0b2a2d, #101b2a);
+  border: 1px solid #236459;
+}
+.saved-note--beat {
+  border-color: #285783;
+}
+.note-label,
+.question-strip > div:first-child {
+  font: 700 11px var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.saved-note--match .note-label {
+  color: #5ee3b2;
+}
+.note-error,
+.note-form [role="alert"] {
+  padding: 9px 12px;
+  color: #ffb9b9;
+  background: var(--red-soft);
+}
+.budget {
+  position: relative;
+}
+.budget summary {
+  cursor: pointer;
+}
+.budget[data-status="warning"] summary {
+  background: var(--amber-soft);
+  color: #fcd34d;
+}
+.budget[data-status="blocked"] summary,
+.budget[data-status="error"] summary {
+  color: #ffb9b9;
+  background: var(--red-soft);
+}
+.budget > div {
+  position: absolute;
+  z-index: 10;
+  right: 0;
+  top: calc(100% + 6px);
+  width: 255px;
+  font-size: 12px;
+  padding: 13px;
+  line-height: 1.75;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg-card);
+  box-shadow: 0 10px 30px #0008;
+}
+@media (max-width: 600px) {
+  .budget > div {
+    right: auto;
+    left: 0;
+  }
+}

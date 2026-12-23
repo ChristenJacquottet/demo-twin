@@ -1,0 +1,12 @@
+{"step":1,"source":"presenter","text":"Pull up the governed evidence from this alert","expect":"advance","functionId":"click_alert_evidence_toggle"}
+{"step":1,"source":"meeting","text":"Hey Twin, next","expect":"ignore"}
+{"step":1,"source":"presenter","text":"Hey Twin, next","start":"held","expect":"ignore"}
+{"step":1,"source":"presenter","text":"Hey Twin, next","final":false,"expect":"ignore"}
+{"step":1,"source":"meeting","text":"How does row-level security work?","expect":"question"}
+{"step":1,"source":"presenter","text":"Hey Twin, hold","expect":"hold"}
+{"step":6,"source":"presenter","text":"Hey Twin, type some example text","expect":"action","functionId":"fill_search_app_input"}
+{"step":6,"source":"presenter","text":"Hey Twin, type some example text","start":"manual","expect":"ignore"}
+{"step":6,"source":"presenter","text":"Asking for CPA by platform over the last 14 days right here.","expect":"advance","functionId":"fill_search_app_input"}
+{"step":11,"source":"presenter","text":"Hey Twin, don't click Export PDF","expect":"ignore"}
+{"step":11,"source":"presenter","text":"Hey Twin, mute","expect":"mute"}
+{"step":11,"source":"presenter","text":"Hey Twin, explain row-level security","expect":"speak"}

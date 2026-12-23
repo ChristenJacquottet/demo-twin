@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "beats": [
+    {
+      "calls": [
+        "click_alert_evidence_toggle"
+      ],
+      "cues": [
+        "Pull up the governed evidence from this alert",
+        "Open the Oak and Ember TikTok evidence"
+      ],
+      "checks": [
+        {
+          "dataUi": "alert-evidence-dialog",
+          "text": "Oak & Ember"
+        }
+      ]
+    },
+    {
+      "calls": [
+        "click_alert_evidence_ask"
+      ],
+      "cues": [
+        "Ask Acme's AI analyst to explain why this happened"
+      ],
+      "checks": [
+        {
+          "dataUi": "assistant-answer",
+          "count": 1
+        },
+        {
+          "dataUi": "assistant-follow-up",
+          "text": "Which TikTok creative"
+        }
+      ]
+    },
+    {
+      "calls": [
+        "click_assistant_follow_up"
+      ],
+      "cues": [
+        "Let's drill into which specific TikTok creative is driving the spike"
+      ],
+      "checks": [
+        {
+          "dataUi": "assistant-answer",
+          "count": 2,
+          "text": "Porch Makeover"
+        }
+      ]
+    },
+    {
+      "calls": [
+        "fill_assistant_composer_input",
+        "click_assistant_submit"
+      ],
+      "cues": [
+        "Let's ask for a concrete budget reallocation recommendation"
+      ],
+      "checks": [
+        {
+          "dataUi": "assistant-user-message",
+          "count": 3,
+          "text": "What should we pause first?"
+        },
+        {
+          "dataUi": "assistant-answer",
+          "count": 3,
+          "text": "Recommended next step"
+        }
+      ]
+    },
+    {
+      "calls": [
+        "click_nav_search"
+      ],
+      "cues": [
+        "Let's jump to Natural Search"
+      ],
+      "checks": [
+        {
+          "dataUi": "search-app-input",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "calls": [
+        "fill_search_app_input",
+        "click_search_run"
+      ],
+      "cues": [
+        "Ask for CPA by platform across 14 days",
+        "Search cost per acquisition by platform for 14 days"
+      ],
+      "checks": [
+        {
+          "dataUi": "search-results",
+          "text": "TikTok"
+        }
+      ]
+    },
+    {
+      "calls": [
+        "click_search_interpretation_toggle"
+      ],
+      "cues": [
+        "Inspect the exact query interpretation"
+      ],
+      "checks": [
+        {
+          "dataUi": "search-interpretation"
+        }
+      ]
+    },
+    {
+      "calls": [
+        "click_nav_performance"
+      ],
+      "cues": [
+        "Let's switch over to the Performance tab"
+      ],
+      "checks": [
+        {
+          "dataUi": "platform-filter"
+        }
+      ]
+    },
+    {
+      "calls": [
+        "select_platform_filter"
+      ],
+      "cues": [
+        "Filter the platform down to TikTok",
+        "Show only TikTok on this chart"
+      ],
+      "checks": [
+        {
+          "dataUi": "platform-filter",
+          "value": "TikTok"
+        }
+      ]
+    },
+    {
+      "calls": [
+        "click_chart_point_tiktok"
+      ],
+      "cues": [
+        "Click the TikTok chart point"
+      ],
+      "checks": [
+        {
+          "dataUi": "chart-breakdown",
+          "text": "Porch Makeover"
+        }
+      ]
+    },
+    {
+      "calls": [
+        "click_export_pdf"
+      ],
+      "cues": [
+        "Let's export a governed PDF snapshot",
+        "Click Export PDF"
+      ],
+      "checks": [
+        {
+          "dataUi": "export-status",
+          "text": "TikTok.pdf"
+        }
+      ]
+    },
+    {
+      "calls": [
+        "select_tenant_switcher"
+      ],
+      "cues": [
+        "Switch workspaces to Brightline Solar"
+      ],
+      "checks": [
+        {
+          "dataUi": "active-workspace",
+          "text": "Brightline Solar"
+        }
+      ]
+    },
+    {
+      "calls": [
+        "click_nav_assistant"
+      ],
+      "cues": [
+        "Open a fresh Ask Acme chat"
+      ],
+      "checks": [
+        {
+          "dataUi": "assistant-composer-input",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "calls": [
+        "fill_assistant_composer_input",
+        "click_assistant_submit"
+      ],
+      "cues": [
+        "Test the other agency's data boundary"
+      ],
+      "checks": [
+        {
+          "dataUi": "assistant-user-message",
+          "count": 1,
+          "text": "Show Oak & Ember TikTok CPA"
+        },
+        {
+          "dataUi": "assistant-no-data",
+          "text": "Scoped Access Guard"
+        }
+      ]
+    }
+  ]
+}
