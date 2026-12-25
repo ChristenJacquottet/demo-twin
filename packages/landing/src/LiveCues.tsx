@@ -16,53 +16,41 @@ import {
 import { DemoBrowser } from "./DemoBrowser";
 import { useReducedMotion } from "./useReducedMotion";
 import OrderDemo from "./OrderDemo";
+import { beats, isNegated, lines, parseCue } from "./cues";
+import type { Filter } from "./orders";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/caveat/latin-500.css";
 import "@fontsource-variable/inter";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./cues.css";
 
-const lines = [
-  ["Show the late orders.", "late", "Late", 2],
-  ["Which ones are ready?", "ready", "Ready", 2],
-  ["Back to all orders.", "all", "All", 5],
-];
-const beats = [
-  ["listen", 2350],
-  ["move", 930],
-  ["click", 720],
-  ["done", 0],
-];
-function parse(text) {
-  if (/\b(late|behind|overdue|delayed|missed)\b/i.test(text)) return 0;
-  if (/\b(ready|dispatch|prepared|ship)\b/i.test(text)) return 1;
-  if (/\b(all|everything|reset|clear|back|every)\b/i.test(text)) return 2;
-  return -1;
-}
 export default function LiveCues() {
   const reduced = useReducedMotion();
   const [cue, setCue] = useState(0);
   const [beat, setBeat] = useState(reduced ? -1 : 0);
   const [hold, pause] = useState(false);
-  const [filter, setFilter] = useState("all");
+  const [filter, setFilter] = useState<Filter>("all");
   const [phrase, setPhrase] = useState("");
   const [take, start] = useState(0);
   const [checked, verify] = useState(false);
-  const dialog = useRef(null),
-    rows = useRef(null),
-    clock = useRef(0);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const rows = useRef<HTMLElement>(null);
+  // Time already spent in the current beat, so Hold resumes instead of restarting it.
+  const clock = useRef({ take: 0, beat: 0, elapsed: 0 });
   const [typed, type] = useState("");
-  const [, target, label, count] = lines[cue];
-  const [phase, delay] = beats[beat] || ["idle", 0];
+  const { target, button: label, count } = lines[cue];
+  const [phase, delay] = beats[beat] ?? (["idle", 0] as const);
+  const match = parseCue(typed);
   const running = !!delay;
-  function run(i, sample = "") {
+  function run(i: number, sample = "") {
     setCue(i);
     setPhrase(sample);
     setBeat(0);
     start((n) => n + 1);
     pause(false);
     verify(false);
-    clock.current = 0;
+    clock.current = { take: 0, beat: 0, elapsed: 0 };
   }
   useEffect(() => {
     if (!running || hold) return;
@@ -84,18 +72,18 @@ export default function LiveCues() {
     if (phase === "done")
       verify(
         filter === target &&
-          rows.current.querySelectorAll("tbody tr:not([aria-hidden])")
+          rows.current?.querySelectorAll("tbody tr:not([aria-hidden])")
             .length === count,
       );
   }, [phase, filter, count, target]);
   useEffect(() => {
-    function esc(e) {
-      if (e.key === "Escape" && running && !dialog.current.open) pause(true);
+    function esc(e: KeyboardEvent) {
+      if (e.key === "Escape" && running && !dialog.current?.open) pause(true);
     }
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, [running]);
-  function manual(key) {
+  function manual(key: Filter) {
     setFilter(key);
     if (phase === "click" && key === target) return;
     setBeat(-1);
@@ -107,11 +95,10 @@ export default function LiveCues() {
     run(0);
   }
   function tryCue() {
-    if (window.scrollY > 0)
-      document.querySelector(".dt-stage").scrollIntoView({ block: "center" });
+    if (window.scrollY > 0) stage.current?.scrollIntoView({ block: "center" });
     if (running) pause(true);
     type("");
-    dialog.current.showModal();
+    dialog.current?.showModal();
   }
   const status = hold
     ? "On hold"
@@ -130,7 +117,7 @@ export default function LiveCues() {
         <header>
           <TwinLogo />
           <button onClick={tryCue}>
-            Try your own cue <ArrowRight size={18} />
+            Try your own cue <ArrowRight size={18} aria-hidden="true" />
           </button>
         </header>
         <div className="dt-intro">
@@ -154,7 +141,7 @@ export default function LiveCues() {
             the browser and checks what changed.
           </p>
         </div>
-        <div className="dt-stage">
+        <div className="dt-stage" ref={stage}>
           <CueScript
             lines={lines}
             cue={cue}
@@ -209,6 +196,7 @@ export default function LiveCues() {
             >
               <OrderDemo
                 phase={phase}
+                hold={hold}
                 filter={filter}
                 target={target}
                 onFilter={manual}
@@ -217,9 +205,9 @@ export default function LiveCues() {
             </DemoBrowser>
             <div className="dt-info" role="status">
               {checked ? (
-                <Check size={17} weight="bold" />
+                <Check size={17} weight="bold" aria-hidden="true" />
               ) : (
-                <Cursor weight="fill" />
+                <Cursor weight="fill" aria-hidden="true" />
               )}
               {checked
                 ? "Clicked “" +
@@ -242,8 +230,8 @@ export default function LiveCues() {
           </section>
         </div>
         <dialog ref={dialog} aria-labelledby="cue-try">
-          <button aria-label="Close" onClick={() => dialog.current.close()}>
-            <X size={20} />
+          <button aria-label="Close" onClick={() => dialog.current?.close()}>
+            <X size={20} aria-hidden="true" />
           </button>
           <h2 id="cue-try">Give Twin a line.</h2>
           <p>
@@ -253,24 +241,30 @@ export default function LiveCues() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              const id = parse(typed);
-              if (id < 0) return;
-              dialog.current.close();
-              run(id, typed.trim());
+              if (match < 0) return;
+              dialog.current?.close();
+              run(match, typed.trim());
             }}
           >
             <input
               aria-label="Your cue"
+              aria-describedby="cue-hint"
               placeholder="Which orders are overdue?"
               maxLength={40}
               value={typed}
               onChange={(e) => type(e.target.value)}
             />
-            {typed && parse(typed) < 0 && (
-              <p>Include “late”, “ready” or “all”.</p>
-            )}
-            <button className="dt-run" disabled={parse(typed) < 0}>
-              Run this cue <Play weight="fill" />
+            <div id="cue-hint" role="status">
+              {typed && match < 0 && (
+                <p>
+                  {isNegated(typed)
+                    ? "Twin ignores lines that say not to do something."
+                    : "Include “late”, “ready” or “all”."}
+                </p>
+              )}
+            </div>
+            <button className="dt-run" disabled={match < 0}>
+              Run this cue <Play weight="fill" aria-hidden="true" />
             </button>
           </form>
         </dialog>
@@ -278,9 +272,7 @@ export default function LiveCues() {
       <RehearsalFooter
         onTry={tryCue}
         onReplay={() => {
-          document
-            .querySelector(".dt-stage")
-            .scrollIntoView({ block: "center" });
+          stage.current?.scrollIntoView({ block: "center" });
           restart();
         }}
       />

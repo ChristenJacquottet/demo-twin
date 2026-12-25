@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 
 const query = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function listen(changed) {
+function listen(changed: () => void) {
   query.addEventListener("change", changed);
   return () => query.removeEventListener("change", changed);
 }

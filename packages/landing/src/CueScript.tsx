@@ -1,5 +1,4 @@
-import "./score.css";
-import React from "react";
+import { Fragment, type CSSProperties } from "react";
 import {
   ArrowCounterClockwise,
   CursorClick,
@@ -7,8 +6,9 @@ import {
   Pause,
   Play,
 } from "@phosphor-icons/react";
+import { LISTEN, type CueLine, type Phase } from "./cues";
+import "./score.css";
 
-const LISTEN = 2350;
 const BARS = 46;
 const NOTES = ["catch the late ones", "ready to ship", "back to the list"];
 const MARKS = [
@@ -16,27 +16,40 @@ const MARKS = [
   "M58 4C24 0 2 9 3 21C4 35 34 39 60 36C86 33 99 25 96 15C93 5 66 1 38 6",
   "M2 20C14 4 22 4 26 18S38 34 46 18S60 4 68 18S84 32 98 12",
 ];
-const clean = (w) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+const clean = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
 // The waveform follows the sentence: vowels swell, spaces go quiet.
-const level = (text, i) => {
+const level = (text: string, i: number) => {
   const c = text[Math.floor((i / BARS) * text.length)] || " ";
   if (!/[\p{L}\p{N}]/u.test(c)) return 0.1;
   const drift = Math.abs(Math.sin(i * 2.3 + text.length)) * 0.36;
   return (/[aeiouy]/i.test(c) ? 0.62 : 0.28) + drift;
 };
 
-function Spoken({ text, target, mark }) {
-  let at = 0;
+// Each word and bar starts on its own delay within the listening beat.
+const at = (share: number, style?: CSSProperties) =>
+  ({
+    ...style,
+    "--d": `${Math.round(share * LISTEN * 0.94)}ms`,
+  }) as CSSProperties;
+
+interface SpokenProps {
+  text: string;
+  target: string;
+  mark: number;
+}
+
+function Spoken({ text, target, mark }: SpokenProps) {
+  let offset = 0;
   return text.split(/\s+/).map((word, i) => {
-    const delay = Math.round((at / text.length) * LISTEN * 0.94);
-    at += word.length + 1;
+    const share = offset / text.length;
+    offset += word.length + 1;
     const key = clean(word) === target;
     return (
-      <React.Fragment key={i}>
+      <Fragment key={i}>
         <span
           className={`score-word${key ? " score-key" : ""}`}
-          style={{ "--d": `${delay}ms` }}
+          style={at(share)}
         >
           {word}
           {key && (
@@ -50,9 +63,25 @@ function Spoken({ text, target, mark }) {
             </svg>
           )}
         </span>{" "}
-      </React.Fragment>
+      </Fragment>
     );
   });
+}
+
+interface Props {
+  lines: readonly CueLine[];
+  cue: number;
+  phrase: string;
+  phase: Phase;
+  take: number;
+  checked: boolean;
+  hold: boolean;
+  running: boolean;
+  status: string;
+  run: (cue: number) => void;
+  onToggle: () => void;
+  onRestart: () => void;
+  reduced: boolean;
 }
 
 export default function CueScript({
@@ -69,8 +98,8 @@ export default function CueScript({
   onToggle,
   onRestart,
   reduced,
-}) {
-  const custom = (phrase || "").trim();
+}: Props) {
+  const custom = phrase.trim();
   const label = running
     ? hold
       ? "Resume"
@@ -90,7 +119,7 @@ export default function CueScript({
       data-reduced={reduced || undefined}
     >
       <header className="score-top">
-        <span className="score-status" role="status">
+        <span className="score-status">
           <i className="score-dot" aria-hidden="true" />
           {status}
         </span>
@@ -101,7 +130,7 @@ export default function CueScript({
       </header>
 
       <ol className="score-lines">
-        {lines.map(([line, target, button, count], i) => {
+        {lines.map(({ line, target, button, count }, i) => {
           const active = i === cue;
           const text = active && custom ? custom : line;
           return (
@@ -150,10 +179,9 @@ export default function CueScript({
                         {Array.from({ length: BARS }, (_, b) => (
                           <i
                             key={b}
-                            style={{
+                            style={at(b / BARS, {
                               height: `${level(text, b) * 100}%`,
-                              "--d": `${Math.round((b / BARS) * LISTEN * 0.94)}ms`,
-                            }}
+                            })}
                           />
                         ))}
                       </span>

@@ -32,4 +32,16 @@ Provide a public entry separate from the presenter HUD, extension, test fixture 
 
 ## Source history
 
-The first commit adding this folder preserves the editable React study in `prototype/`. Use the history of this directory to recover that version if the components have moved into the product. The desktop and phone captures are the visual reference. The source study uses independent motion and browser controls where needed. Product navigation, sample generation and final hosting paths belong to the application.
+The live page is [`packages/landing`](../../../packages/landing). Its entry is `index.html`, and `src/LiveCues.tsx` holds the rehearsal. The original editable study is pinned at commit [`8b8581c`](https://github.com/ChristenJacquottet/demo-twin/tree/8b8581c66b5eb903152c83776efe4ba14a4b0878/docs/brainstorm/landing-page/prototype). Its files moved into the package, so change the page there.
+
+From the repository root:
+
+```sh
+pnpm dev:landing       # run with live reload at http://127.0.0.1:4780
+pnpm build:landing     # static files in packages/landing/dist
+pnpm preview:landing   # serve the build
+pnpm check:landing     # verify the build in Chromium, screenshots in .demo-twin/landing
+```
+
+The product version differs from the study in three ways. Hold also freezes the cursor in place, a resize keeps the cursor on its control, and a typed line that says not to do something is refused.
+The desktop and phone captures are the visual reference. The source study uses independent motion and browser controls where needed. Product navigation, sample generation and final hosting paths belong to the application.

@@ -79,7 +79,8 @@
   color: var(--accent);
   font-size: 12px;
 }
-.dt-directory :is(a, button):hover, .dt-end a:hover {
+.dt-directory :is(a, button):hover,
+.dt-end a:hover {
   color: var(--accent);
 }
 .dt-directory :is(a, button):hover {

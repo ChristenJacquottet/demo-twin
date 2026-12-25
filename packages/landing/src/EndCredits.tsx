@@ -1,11 +1,12 @@
 import { ArrowUpRight, Cursor } from "@phosphor-icons/react";
+import type { ReactNode } from "react";
 import "./endCredits.css";
 
-function External({ href, children }) {
+function External({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a href={href} target="_blank" rel="noreferrer">
       {children}
-      <ArrowUpRight size={14} />
+      <ArrowUpRight size={14} aria-hidden="true" />
     </a>
   );
 }
@@ -25,7 +26,13 @@ export function TwinLogo() {
   );
 }
 const code = "https://github.com/ChristenJacquottet/demo-twin";
-export function RehearsalFooter({ onReplay, onTry }) {
+
+interface FooterProps {
+  onReplay: () => void;
+  onTry: () => void;
+}
+
+export function RehearsalFooter({ onReplay, onTry }: FooterProps) {
   return (
     <footer className="dt-end" aria-label="Demo Twin">
       <div className="dt-imprint">
