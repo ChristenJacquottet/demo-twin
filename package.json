@@ -22,6 +22,10 @@
     "dev:sample": "pnpm --filter @demo-twin/sample-app dev",
     "dev:hub": "pnpm --filter @demo-twin/hub dev",
     "dev:companion": "pnpm --filter @demo-twin/companion dev",
+    "dev:landing": "pnpm --filter @demo-twin/landing dev",
+    "build:landing": "pnpm --filter @demo-twin/landing build",
+    "preview:landing": "pnpm --filter @demo-twin/landing preview",
+    "check:landing": "tsx packages/landing/check.ts",
     "demo:init": "node packages/analyzer/dist/cli.js init",
     "mcp": "pnpm --filter @demo-twin/mcp start"
   },
