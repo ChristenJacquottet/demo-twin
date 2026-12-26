@@ -25,6 +25,7 @@ jobs:
       - run: pnpm eval
       - run: pnpm lab:replay
       - run: pnpm lab:companion
+      - run: pnpm check:landing
       - run: pnpm lab:check playwright
       - run: pnpm lab:check extension
         if: ${{ !cancelled() }}

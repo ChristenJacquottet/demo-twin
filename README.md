@@ -82,6 +82,19 @@ Want to see it fail properly? Stop the demo, run `pnpm lab:serve`, open [Rehears
 
 ![Rehearsal Lab with a browser checkpoint, trial results and event timings](docs/rehearsal-lab.png)
 
+## Landing page
+
+The public site in [`packages/landing`](packages/landing) is a small rehearsal you can play with: a line is heard, a cursor clicks a real filter, and the page counts the rows that are left. It is a static build with simulated voice. It uses no microphone, no Hub and no key.
+
+```sh
+pnpm dev:landing       # edit at http://127.0.0.1:4780
+pnpm build:landing     # static files in packages/landing/dist
+pnpm preview:landing   # serve that build at http://127.0.0.1:4780
+pnpm check:landing     # test that build in headless Chromium
+```
+
+Asset URLs are relative, so the build can be hosted at a domain root or under a subpath. Font and icon credits ship with it as [third-party notices](packages/landing/public/third-party-notices.txt).
+
 ## What needs a key
 
 | Capability | Needs | Status |
@@ -142,6 +155,7 @@ The timeline contains markers, caption cues and narration segments. It is JSON. 
 | [Extension](packages/extension/src) and [runner](packages/runner/src) | Drive an explicitly bound top document, read back fields and check visible outcomes |
 | [Lab](evals/lab) | Exercise both drivers with the same fixture and collect local traces |
 | [MCP](packages/mcp/src) | Inspect, query and verify packs or produce a timeline |
+| [Landing](packages/landing/src) | Public page with a self-contained simulated rehearsal |
 
 ## Contributor checks
 
@@ -154,9 +168,10 @@ pnpm lab:replay
 pnpm lab:companion
 pnpm lab:check playwright all 1
 pnpm lab:check extension all 1
+pnpm check:landing
 ```
 
-[CI](.github/workflows/ci.yml) runs the build, types, unit tests, eval suites 1–3 (`pnpm eval:core`) and transcript replay on every pull request. Suites 4–6, the lab and the Companion pilot launch headless Chromium, so run them locally before a pull request. The [browser workflow](.github/workflows/rehearsal.yml) runs them on Windows and macOS when triggered by hand. Live voice has no automated coverage.
+[CI](.github/workflows/ci.yml) runs the build, types, unit tests, eval suites 1–3 (`pnpm eval:core`) and transcript replay on every pull request. Suites 4–6, the lab, the Companion pilot and the landing page check launch headless Chromium, so run them locally before a pull request. The [browser workflow](.github/workflows/rehearsal.yml) runs them on Windows and macOS when triggered by hand. Live voice has no automated coverage.
 
 Set `DEMO_TWIN_REFERENCE_REPO` to a local checkout to also run the analyzer on an app of your own. A useful contribution is a minimal failing case with the expected page state, actual trace, driver and browser version. Leave private recordings, keys and customer data out of issues.
 
